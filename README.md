@@ -71,11 +71,19 @@ The mirror image is just as easy. Subtract the cache fields from `input_tokens` 
 
 **Nothing here talks to a provider or knows current prices.** Rate cards are yours to supply and yours to keep current. `auditRateCard(shape, card)` lists the tiers a shape can emit that your card has no rate for, so the gap is found at startup rather than on the first call that uses one.
 
+## Command line
+
+```bash
+npx cache-tier-basis --rates rates.json calls.jsonl   # or pipe JSONL on stdin
+```
+
+Each line may be a bare usage object, a whole provider response with a `usage` field, or a wrapper with `response.usage` (those two locations are an assumption about how responses get logged; anything else is passed to `normalizeUsage` unchanged). One JSON result per record goes to stdout, a summary to stderr. Exit code 0 means every record normalized, 1 means at least one was refused (the row carries the error `code`), 2 means bad arguments, unreadable input, or a bad rate card. `--shape <id>` skips detection and `--require-witness` refuses records with no independent total. `--rates` is optional and no prices are built in. The same logic is exported as `runCli`, `extractUsage` and `parseRecords`.
+
 ## Test
 
 ```bash
 npm install
-npm test   # 92 tests: basis disagreement, conservation, cache lifetimes, malformed payloads, exact money
+npm test   # 106 tests: basis disagreement, conservation, cache lifetimes, malformed payloads, exact money
 ```
 
 ## License

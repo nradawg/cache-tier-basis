@@ -53,3 +53,15 @@ export {
   type PricedTier,
   type PricedUsage,
 } from './price.js';
+
+export {
+  runCli,
+  extractUsage,
+  parseRecords,
+  NODE_IO,
+  HELP,
+  EXIT_OK,
+  EXIT_REFUSED,
+  EXIT_USAGE,
+  type CliIo,
+} from './cli.js';
